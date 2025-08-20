@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21  # or just "lts" if JDK21 causes issues
+    container_name: jenkins
+    user: "1000:1000"  # <<< Add this line
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - jenkins
+volumes:
+  jenkins_home:
+
+networks:
+  jenkins:
+    driver: bridge
